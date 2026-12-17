@@ -78,11 +78,6 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,60px);lin
 @media (max-width:900px){.hero .player{grid-template-columns:1fr}.hero .player .frame{max-width:380px}}
 .hero .caption{font-size:14px;color:rgba(255,255,255,.66);max-width:86ch}
 .hero .caption strong{color:rgba(255,255,255,.92)}
-.ctrl{display:flex;align-items:center;gap:14px;margin-top:14px}
-.ctrl button{font-family:var(--sans);font-size:14px;font-weight:700;background:var(--lime-400);color:var(--black);border:0;padding:8px 16px;cursor:pointer;min-width:84px}
-.ctrl button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
-.ctrl input[type=range]{flex:1;accent-color:var(--lime-400)}
-.ctrl output{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.8);min-width:62px;text-align:right}
 
 .tl{position:relative;display:flex;height:76px;border:1px solid rgba(255,255,255,.3);cursor:pointer}
 .tl .seg{position:relative;border-right:1px solid rgba(255,255,255,.3);padding:10px 10px;overflow:hidden}
@@ -132,7 +127,10 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,60px);lin
 /* Il frame è il quadro 1080×1920 in scala: dentro c'è un SVG con viewBox 1080×1920,
    quindi posizioni e corpi sono quelli veri del video. */
 .frame{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bluette-900);border:1px solid var(--black);container-type:inline-size}
-.frame svg.v{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame svg.v,.frame video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#heroFrame{max-width:380px}
+#heroFrame video{object-fit:contain;background:var(--bluette-900)}
+#heroFrame .safe{bottom:40px}
 
 /* stili dentro il quadro (unità = px del video) */
 .v .prov{fill:var(--lime-400);fill-opacity:0;stroke:var(--bluette-050);stroke-opacity:.32;stroke-width:1}
@@ -240,7 +238,7 @@ footer .fine{
 .copy-out{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:var(--white);border:1px solid var(--black);padding:14px;display:flex;flex-direction:column;gap:10px}
 .copy-out textarea{font-family:var(--sans);font-size:14px;line-height:1.5;height:40vh;width:100%;border:1px solid var(--gray-300);padding:9px 11px}
 .copy-out button{align-self:flex-end}
-.pdf-head,.pdf-note{display:none}
+.pdf-head,.pdf-note,.pdf-poster{display:none}
 @media print{ .cmt{display:none} }
 @page{size:A4 portrait;margin:12mm}
 @media print{
@@ -252,6 +250,8 @@ footer .fine{
   body.print-one .grid{display:block}
   body.print-one .frame{width:72mm;max-width:72mm}
   body.print-one .frame .safe{display:none}
+  body.print-one .printing .frame video{display:none}
+  body.print-one .printing .pdf-poster{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
   body.print-one .pdf-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--black);padding-bottom:8px;margin-bottom:12px;font-family:var(--mono);font-size:9pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
   body.print-one .pdf-head b{color:var(--bluette-700)}
   body.print-one .info{margin-top:10px;padding-top:10px}
@@ -267,35 +267,29 @@ footer .fine{
 
 <header class="masthead">
   <div class="wrap">
-    <p class="eyebrow">OpenEconomics · Storyboard visivo · v1</p>
+    <p class="eyebrow">OpenEconomics · Storyboard visivo · v2</p>
     <h1>Maratona dles Dolomites 2026, dove arriva il valore</h1>
-    <p class="sub">Mini video LinkedIn sullo studio d’impatto della 39ª edizione. Un solo piano sequenza senza footage: su fondo Bluette 900 l’altimetria dei sette passi diventa il grafico, poi la camera si allontana fino alla mappa d’Italia e il contatore segue il valore che esce dalle Dolomiti.</p>
+    <p class="sub">Mini video LinkedIn sullo studio d’impatto della 39ª edizione. Un solo piano sequenza: sul girato dei passi in duotone Bluette l’altimetria dei sette passi diventa il grafico, poi la camera si allontana fino alla mappa d’Italia e il contatore segue il valore che esce dalle Dolomiti.</p>
     <dl class="meta">
       <div><dt>Durata</dt><dd>0:15</dd></div>
       <div><dt>Formato</dt><dd>Verticale 9:16 · 1080×1920 · contenuto nel 4:5 centrale</dd></div>
       <div><dt>Lingua</dt><dd>Inglese (testo a schermo come sottotitolo)</dd></div>
       <div><dt>Voiceover</dt><dd>Nessuno</dd></div>
-      <div><dt>Audio</dt><dd>Rock, batteria secca · rullante su ogni passo · breakdown sullo zoom · riff sul 60.3</dd></div>
-      <div><dt>Versione</dt><dd>v1 · 17 dicembre 2026</dd></div>
+      <div><dt>Audio</dt><dd>Rock, batteria secca · rullante su ogni passo · breakdown sullo zoom · accordo pieno sul 60.3</dd></div>
+      <div><dt>Versione</dt><dd>v2 · 17 dicembre 2026 · video montato</dd></div>
     </dl>
   </div>
 </header>
 
 <section class="hero" aria-labelledby="an-h">
   <div class="wrap">
-    <h2 id="an-h">Animatic · piano sequenza da 15 s</h2>
+    <h2 id="an-h">Video montato</h2>
     <div class="player">
-      <div>
-        <div class="frame" id="heroFrame" data-a="0" data-b="15" data-k="10.8">
-          <div class="safe"><i></i></div>
-        </div>
-        <div class="ctrl">
-          <button type="button" id="play">Pausa</button>
-          <input type="range" id="scrub" min="0" max="15" step="0.01" value="0" aria-label="Posizione nell’animatic">
-          <output id="tcOut">0:00,0</output>
-        </div>
+      <div class="frame" id="heroFrame">
+        <video id="heroVideo" src="out/video-maratona.mp4" poster="out/scene/hero.jpg" controls playsinline preload="metadata" aria-label="Video completo — Maratona dles Dolomites 2026"></video>
+        <div class="safe"><i></i></div>
       </div>
-      <p class="caption">Animatic disegnata nel browser con le misure vere del quadro 1080×1920: tempi, posizioni e corpi del testo sono quelli del montato. Non ha audio e non è il render definitivo (manca il motion fine: sfocature d’entrata, scia morbida, grana). <strong>Altimetria e tracciato sono indicativi</strong> e vanno sostituiti con i dati dello studio di Dino; le province fuori dalle Dolomiti si accendono tutte con la stessa intensità finché non arriva la tabella per provincia del cap. 3.</p>
+      <p class="caption">0:15 · 1080×1920 · 30 fps · audio a <strong>−14 LUFS</strong>. Un solo piano sequenza: sotto le scene 1–2 il girato AI dei passi in duotone Bluette velato, che si apre in volo e sfuma nella mappa d’Italia; da lì il fondo è Bluette 900 pieno. Rullante su ogni passo, breakdown sullo zoom, accordo pieno quando il contatore si ferma su 60.3, stop secco sul logo. <strong>Altimetria e tracciato sono indicativi</strong> e vanno sostituiti con i dati dello studio di Dino; le province fuori dalle Dolomiti si accendono tutte con la stessa intensità finché non arriva la tabella per provincia del cap. 3.</p>
     </div>
     <h2>Tempi, passi e colpi</h2>
     <div class="tl" id="tl" role="img" aria-label="Linea dei tempi su 15 s: il percorso, il valore resta, il valore viaggia, il totale, chiusura.">
@@ -314,7 +308,7 @@ footer .fine{
       <span class="band rf" style="left:60%;width:20%">Riff pieno</span>
       <span class="band dr" style="left:80%;width:20%">Coda</span>
     </div>
-    <p class="caption">I quadratini lime sono i colpi di rullante, uno per passo quando il punto tocca la cima (il secondo Campolongo non ha colpo: i passi sono sette). La musica si apre nel breakdown durante lo zoom e il riff pieno entra quando il contatore chiude sul 60.3. Clicca sulla linea per spostarti nell’animatic.</p>
+    <p class="caption">I quadratini lime sono i colpi di rullante, uno per passo quando il punto tocca la cima (il secondo Campolongo non ha colpo: i passi sono sette). La musica si apre nel breakdown durante lo zoom e il riff pieno entra quando il contatore chiude sul 60.3. Clicca sulla linea per spostarti nel video.</p>
   </div>
 </section>
 
@@ -333,19 +327,20 @@ footer .fine{
 <main class="board">
   <div class="wrap">
     <h2>Scena per scena</h2>
-    <p class="lead">Ogni frame ripete in loop il proprio pezzo del piano sequenza (con «Anima i frame» spento resta fermo sul momento chiave). Testi, numeri e fonti sono quelli del brief, alla lettera. Sotto ogni scena c’è lo spazio per il commento: resta salvato nel browser e si raccoglie con «Scarica PDF dei commenti» o «Copia il testo».</p>
+    <p class="lead">Ogni frame è il pezzo vero del montato, in loop (con «Anima i frame» spento resta sul primo fotogramma). Testi, numeri e fonti sono quelli del brief, alla lettera. Sotto ogni scena c’è lo spazio per il commento: resta salvato nel browser e si raccoglie con «Scarica PDF dei commenti» o «Copia il testo».</p>
     <div class="grid" id="grid">
 
       <article class="beat">
-        <div class="frame" data-a="0" data-b="3" data-k="2.5">
+        <div class="frame">
+          <video src="out/scene/s1.mp4" poster="out/scene/s1.jpg" muted loop playsinline preload="none" aria-label="Linea dei passi sul girato"></video>
           <div class="layer"><span class="tc">0:00 – 0:03</span></div>
           <div class="safe"><i></i></div>
         </div>
         <div class="info">
-          <p class="idx">Scena 01 · Il percorso <span class="chip">Motion grafico</span></p>
+          <p class="idx">Scena 01 · Il percorso <span class="chip">Clip AI + grafica</span></p>
           <dl>
             <div><dt>On-screen</dt><dd>MARATONA DLES DOLOMITES · 5 JULY 2026 / 138 KM · 7 PASSES · sui picchi: CAMPOLONGO 1,875 M · PORDOI 2,239 M · SELLA 2,244 M · GARDENA 2,121 M · GIAU 2,236 M · FALZAREGO 2,105 M · VALPAROLA 2,192 M</dd></div>
-            <div><dt>Visivo</dt><dd class="prompt">Fondo Bluette 900 pieno. Una linea bianca sottile si disegna da sinistra (La Villa) e sale sui passi, con un punto lime e una scia lime in testa. Su ogni cima sale un’asta sottile con nome e quota in Atkinson Mono lime, in verticale per non accavallarsi (Falzarego e Valparola sono a 3 km l’una dall’altra). Il titolo è in alto, nel 4:5.</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Sotto, il girato AI in duotone Bluette velato: drone che sale lungo una strada di passo a tornanti piena di ciclisti, sotto le torri di roccia. Sopra, una linea bianca sottile si disegna da sinistra (La Villa) e sale sui passi, con un punto lime e una scia lime in testa. Su ogni cima sale un’asta sottile con nome e quota in Atkinson Mono lime, in verticale per non accavallarsi (Falzarego e Valparola sono a 3 km l’una dall’altra). Il titolo è in alto, nel 4:5.</dd></div>
             <div><dt>Audio</dt><dd class="prompt">Batteria secca dal primo frame; un colpo di rullante per ogni cima, a tempo con l’etichetta.</dd></div>
             <div><dt>Dati e fonte</dt><dd class="prompt">39ª edizione, 5 luglio 2026: 138 km e 7 passi chiusi al traffico (studio, sintesi). Nessuna fonte a schermo: la scena non ha dati economici.</dd></div>
             <div><dt>Nota</dt><dd class="note">Altimetria e posizioni km dei passi sono indicative (quote ufficiali dei passi, profilo ricostruito): da sostituire con il profilo dello studio («Riproduci il percorso»).</dd></div>
@@ -354,15 +349,16 @@ footer .fine{
       </article>
 
       <article class="beat">
-        <div class="frame" data-a="3" data-b="6" data-k="5.7">
+        <div class="frame">
+          <video src="out/scene/s2.mp4" poster="out/scene/s2.jpg" muted loop playsinline preload="none" aria-label="Arrivo a Corvara, 24.6"></video>
           <div class="layer"><span class="tc">0:03 – 0:06</span></div>
           <div class="safe"><i></i></div>
         </div>
         <div class="info">
-          <p class="idx">Scena 02 · Il valore resta sul territorio <span class="chip">Motion grafico</span></p>
+          <p class="idx">Scena 02 · Il valore resta sul territorio <span class="chip">Clip AI + grafica</span></p>
           <dl>
             <div><dt>On-screen</dt><dd><strong>€24.6M</strong> / IN THE THREE PROVINCES / ON THE ROUTE / BOLZANO · TRENTO · BELLUNO · in basso: Source: OpenEconomics analysis, 2026</dd></div>
-            <div><dt>Visivo</dt><dd class="prompt">Il punto passa Giau, Falzarego e Valparola, poi rallenta sull’ultimo strappo (il Mür dl Giat) e si ferma su CORVARA. Il contatore in euro corre con il punto e si ferma con lui, a 24.6. Le etichette dei passi restano a mezza luce.</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">Il punto passa Giau, Falzarego e Valparola, poi rallenta sull’ultimo strappo (il Mür dl Giat) e si ferma su CORVARA. Il contatore in euro corre con il punto e si ferma con lui, a 24.6. Le etichette dei passi restano a mezza luce. A 3,3 s il girato passa alla seconda clip: il drone si alza e si apre su Sassolungo e le valli.</dd></div>
             <div><dt>Audio</dt><dd class="prompt">Ultimi tre colpi di rullante (Giau, Falzarego, Valparola), poi la batteria trattiene sull’arrivo.</dd></div>
             <div><dt>Dati e fonte</dt><dd class="prompt">24,6 mln € di produzione nelle province di Bolzano, Trento e Belluno (studio, cap. 3).</dd></div>
             <div><dt>Nota</dt><dd class="note">«IN THE THREE PROVINCES ON THE ROUTE» sono sette parole: va su due righe per stare nel limite di sei parole per riga.</dd></div>
@@ -371,7 +367,8 @@ footer .fine{
       </article>
 
       <article class="beat">
-        <div class="frame" data-a="6" data-b="9" data-k="8.7">
+        <div class="frame">
+          <video src="out/scene/s3.mp4" poster="out/scene/s3.jpg" muted loop playsinline preload="none" aria-label="Zoom sulla mappa, 35.7"></video>
           <div class="layer"><span class="tc">0:06 – 0:09</span></div>
           <div class="safe"><i></i></div>
         </div>
@@ -379,7 +376,7 @@ footer .fine{
           <p class="idx">Scena 03 · Il valore viaggia <span class="chip">Motion grafico</span></p>
           <dl>
             <div><dt>On-screen</dt><dd><strong>+€35.7M</strong> / BEYOND THE DOLOMITES · sulla mappa: MILAN · ROME · in basso: Source: OpenEconomics analysis, 2026</dd></div>
-            <div><dt>Visivo</dt><dd class="prompt">La camera si allontana senza stacchi. Il profilo si schiaccia sulla linea di base e diventa il tracciato in pianta (l’anello attorno al Sella, in lime); il tracciato si rimpicciolisce sulla mappa d’Italia. Bolzano, Trento e Belluno sono già accese a mezza luce; poi si accendono in lime pieno Milano e Roma, infine le altre province, a onda dalle Dolomiti verso sud. Il contatore riparte da zero.</dd></div>
+            <div><dt>Visivo</dt><dd class="prompt">La camera si allontana senza stacchi: il volo del drone sfuma nel fondo Bluette 900 pieno (6,3–7 s). Il profilo si schiaccia sulla linea di base e diventa il tracciato in pianta (l’anello attorno al Sella, in lime); il tracciato si rimpicciolisce sulla mappa d’Italia. Bolzano, Trento e Belluno sono già accese a mezza luce; poi si accendono in lime pieno Milano e Roma, infine le altre province, a onda dalle Dolomiti verso sud. Il contatore riparte da zero.</dd></div>
             <div><dt>Audio</dt><dd class="prompt">Breakdown sullo zoom-out: la batteria si apre, resta il basso.</dd></div>
             <div><dt>Dati e fonte</dt><dd class="prompt">35,7 mln € di produzione fuori dalle tre province, il 59% del totale; Milano 4,23 e Roma 3,24 mln € (studio, cap. 3; 59% = 35,7 su 60,3).</dd></div>
             <div><dt>Nota</dt><dd class="note">Per accendere le province «per intensità» serve il valore per provincia (cap. 3). In bozza le altre province hanno tutte la stessa luce, per non inventare dati. Il 59% non è a schermo: il brief non lo mette nel testo della scena.</dd></div>
@@ -388,7 +385,8 @@ footer .fine{
       </article>
 
       <article class="beat">
-        <div class="frame" data-a="9" data-b="12" data-k="11.2">
+        <div class="frame">
+          <video src="out/scene/s4.mp4" poster="out/scene/s4.jpg" muted loop playsinline preload="none" aria-label="Totale 60.3"></video>
           <div class="layer"><span class="tc">0:09 – 0:12</span></div>
           <div class="safe"><i></i></div>
         </div>
@@ -404,7 +402,8 @@ footer .fine{
       </article>
 
       <article class="beat">
-        <div class="frame" data-a="12" data-b="15" data-k="14">
+        <div class="frame">
+          <video src="out/scene/s5.mp4" poster="out/scene/s5.jpg" muted loop playsinline preload="none" aria-label="Call to action e logo"></video>
           <div class="layer"><span class="tc">0:12 – 0:15</span></div>
           <div class="safe"><i></i></div>
         </div>
@@ -431,284 +430,64 @@ footer .fine{
       <li><strong>Tre numeri grandi, uno per scena</strong>: €24.6M, +€35.7M, €60.3M, in Hedvig bianco con la «M» più piccola accanto. Chilometri, passi e province sono etichette in Atkinson Mono maiuscolo spaziato, lime.</li>
       <li><strong>Testo in inglese</strong> con i numeri all’inglese (2,239 M · €24.6M), massimo sei parole per riga. Fa da sottotitolo: niente voce.</li>
       <li><strong>Elementi fissi</strong>: monogramma OE e logo Maratona dles Dolomites – Enel in bianco in basso a sinistra; fonte piccola sopra, solo nelle scene 2–4. Tutto il contenuto sta nel 4:5 centrale.</li>
-      <li><strong>Nessuna foto, nessun footage, nessuna persona.</strong> Solo linea, punto, mappa e numeri.</li>
-      <li><strong>Sorgenti</strong>: confini provinciali dal <code>province.geojson</code> già usato nelle prove del Layout Designer, semplificati da <code>build_mappa.py</code> in <code>assets/mappa.js</code>, insieme ad altimetria e tracciato.</li>
+      <li><strong>Girato generato con AI</strong> (Magnific, Seedance 2.5): due clip da 6 s nella cartella «Maratona dles Dolomites 2026» del progetto OpenEconomics, solo sotto le scene 1–2. Ciclisti piccoli e di spalle, nessun volto, nessun marchio. Aggiunto su richiesta di Alessio: il brief chiedeva «niente footage».</li>
+      <li><strong>Audio</strong>: base rock ElevenLabs (via Magnific) che esce a volume piatto; la struttura è fatta nel mix (<code>render.mjs</code>): rullante su ogni passo, breakdown con passa-basso 6–10,2 s, accordo con crash a 10,2 s, stop a 14,5 s.</li>
+      <li><strong>Sorgenti</strong>: grafica disegnata da <code>assets/motore.js</code> (stesso codice per storyboard e render, <code>scena-mdd.html</code> + <code>render.mjs</code>); confini provinciali dal <code>province.geojson</code> già usato nelle prove del Layout Designer, semplificati da <code>build_mappa.py</code> in <code>assets/mappa.js</code>, insieme ad altimetria e tracciato.</li>
     </ul>
     <h2>Da decidere</h2>
     <ul>
       <li><strong>Codino OE</strong>: tutti i video OE chiudono con «We measure what really matters» sotto il logo; il brief dice «nessuna scritta oltre alla call to action e al logo». In bozza seguo il brief.</li>
       <li><strong>Numeri in Hedvig</strong> come chiede il brief; negli ultimi video della serie (Nitto, Sci) i numeri erano in Atkinson Mono bold lime. Da confermare.</li>
-      <li><strong>Logo Maratona dles Dolomites – Enel</strong> in bianco: da ricevere (in bozza c’è un segnaposto).</li>
+      <li><strong>Logo Maratona dles Dolomites – Enel</strong>: in bozza è il logotipo bianco preso dal sito maratona.it (dal marchio della 40ª edizione, senza il «40»). Per il definitivo serve il file ufficiale.</li>
+      <li><strong>Definizione del girato</strong>: usate le anteprime 608×1080; per il definitivo servono gli originali 1080×1920 da Magnific.</li>
       <li><strong>Dati dello studio</strong>: profilo altimetrico e tracciato dal file HTML di Dino; valori di produzione per provincia (cap. 3) per l’intensità della mappa.</li>
-      <li><strong>Traccia rock</strong>: da generare o scegliere (batteria secca, 7 colpi di rullante a tempo con i passi, breakdown, riff).</li>
+      <li><strong>Traccia rock</strong>: alternativa più indie in <code>assets/audio/musica-rock-b.mp3</code>, si cambia in un minuto.</li>
     </ul>
     <p class="fine">OpenEconomics · Bluette 900 #270065 · Lime #B9FF69 · Hedvig Letters Serif + Atkinson Hyperlegible</p>
   </div>
 </footer>
 
-<script src="assets/mappa.js"></script>
 <script>
-/* ═══ Motore del piano sequenza: render(t) disegna il quadro al tempo t ═══ */
 (function(){
-  var NS = 'http://www.w3.org/2000/svg', D = window.MDD, T = 15;
-  var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
-  var seg = function(t, a, b){ return clamp((t - a) / (b - a)); };
-  var eo = function(p){ return 1 - Math.pow(1 - p, 3); };
-  var eio = function(p){ return p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2; };
-  var lerp = function(a, b, p){ return a + (b - a) * p; };
-
-  /* altimetria: campioni ogni 0,25 km, raccordo coseno tra i punti */
-  var PX = function(km){ return 90 + km / 138 * 900; };
-  var PY = function(m){ return 1300 - (m - 1000) / 1300 * 400; };
-  var BASE = 1312;
-  var prof = D.profile, S = [];
-  for (var i = 0; i < prof.length - 1; i++){
-    var a = prof[i], b = prof[i+1];
-    for (var k = a[0]; k < b[0]; k += .25){
-      var p = (k - a[0]) / (b[0] - a[0]), w = (1 - Math.cos(p * Math.PI)) / 2;
-      S.push([k, lerp(a[1], b[1], w)]);
-    }
-  }
-  S.push([138, prof[prof.length-1][1]]);
-  var altAt = function(km){
-    var j = Math.min(S.length - 2, Math.floor(km / .25));
-    var a = S[j], b = S[j+1];
-    return lerp(a[1], b[1], clamp((km - a[0]) / (b[0] - a[0] || 1)));
-  };
-  var PASSES = prof.filter(function(p){ return p[2]; });
-
-  /* il punto corre fino a Valparola, rallenta sull'ultimo strappo, si ferma a Corvara */
-  var kmAt = function(t){
-    if (t < .3) return 0;
-    if (t <= 4.4) return 128 * (t - .3) / 4.1;
-    return 128 + 10 * eo(seg(t, 4.4, 5.4));
-  };
-  var timeOfKm = function(km){ return .3 + km / 128 * 4.1; };
-  window.MDD_HITS = PASSES.map(function(p){ return timeOfKm(p[0]); });
-
-  /* camera: dal tracciato in primo piano alla mappa intera (centro 540,940 · scala 0,78) */
-  var R = D.route, rx = R.map(function(p){return p[0];}), ry = R.map(function(p){return p[1];});
-  var C = [(Math.min.apply(0, rx) + Math.max.apply(0, rx)) / 2, (Math.min.apply(0, ry) + Math.max.apply(0, ry)) / 2];
-  var HS = .78, HO = [540, 940], MAPC = [540, 940];   /* MAPC: centro della mappa nel quadro */
-  var Cend = [HO[0] + (C[0] - MAPC[0]) * HS, HO[1] + (C[1] - MAPC[1]) * HS];
-  var S0 = 22, P0 = [540, 1030];
-
-  var fmt = function(v){ return v.toFixed(1); };
-  var el = function(tag, attrs, parent, text){
-    var n = document.createElementNS(NS, tag);
-    for (var k in attrs) n.setAttribute(k, attrs[k]);
-    if (text != null) n.textContent = text;
-    if (parent) parent.appendChild(n);
-    return n;
-  };
-  var num = function(parent, x, y, size, anchor){
-    var t = el('text', {x:x, y:y, 'class':'num', 'font-size':size, 'text-anchor':anchor || 'middle'}, parent);
-    var v = el('tspan', {}, t), u = el('tspan', {'font-size': size * .42, dx: 6}, t, 'M');
-    return {t:t, v:v};
-  };
-
-  function build(host){
-    var svg = el('svg', {viewBox:'0 0 1080 1920', 'class':'v', 'aria-hidden':'true'});
-    host.insertBefore(svg, host.firstChild);
-    el('rect', {width:1080, height:1920, fill:'#270065'}, svg);
-    var o = {svg:svg};
-
-    /* mappa */
-    o.map = el('g', {}, svg);
-    o.prov = {};
-    D.prov.forEach(function(p){
-      var n = el('path', {d:p.d, 'class':'prov', 'vector-effect':'non-scaling-stroke'}, o.map);
-      var dx = p.c[0] - C[0], dy = p.c[1] - C[1];
-      o.prov[p.a] = {n:n, dist:Math.sqrt(dx*dx + dy*dy), c:p.c};
-    });
-    o.route = el('polyline', {points:R.map(function(p){return p.join(' ');}).join(' '), 'class':'route'}, o.map);
-    var rl = 0; for (var i = 1; i < R.length; i++) rl += Math.hypot(R[i][0]-R[i-1][0], R[i][1]-R[i-1][1]);
-    o.routeLen = rl;
-    o.route.setAttribute('stroke-dasharray', rl * 1.02);
-    o.mapLab = el('g', {}, svg);
-    o.city = ['MI', 'RM'].map(function(a, i){
-      var g = el('g', {}, o.mapLab);
-      el('rect', {x:-7, y:-7, width:14, height:14, fill:'#B9FF69'}, g);
-      el('text', {x:22, y:9, 'class':'lab w', 'font-size':26}, g, i ? 'ROME' : 'MILAN');
-      return {g:g, a:a};
-    });
-
-    /* altimetria */
-    o.prof = el('g', {}, svg);
-    el('line', {x1:90, x2:990, y1:BASE, y2:BASE, 'class':'base'}, o.prof);
-    o.passG = PASSES.map(function(p){
-      var x = PX(p[0]), y = PY(p[1]) - 14;
-      var g = el('g', {opacity:0}, o.prof);
-      el('line', {x1:x, x2:x, y1:y, y2:y - 24, 'class':'tick'}, g);
-      el('text', {x:x + 7, y:y - 32, 'class':'lab', 'font-size':21, transform:'rotate(-90 ' + (x + 7) + ' ' + (y - 32) + ')'}, g,
-         p[2] + ' ' + p[1].toLocaleString('en-US') + ' M');
-      return g;
-    });
-    o.start = el('text', {x:90, y:BASE + 44, 'class':'lab w', 'font-size':22, opacity:.7}, o.prof, 'LA VILLA');
-    o.end = el('text', {x:990, y:BASE + 44, 'class':'lab', 'font-size':22, 'text-anchor':'end', opacity:0}, o.prof, 'CORVARA');
-    o.line = el('path', {'class':'pline'}, o.prof);
-    o.glow = el('path', {'class':'trail glow'}, o.prof);
-    o.trail = el('path', {'class':'trail'}, o.prof);
-    o.halo = el('circle', {r:26, 'class':'halo'}, o.prof);
-    o.dot = el('circle', {r:11, 'class':'dot'}, o.prof);
-
-    /* testi: blocco alto (330–560) e blocco centrale */
-    o.s1 = el('g', {}, svg);
-    el('text', {x:540, y:420, 'class':'lab', 'font-size':36, 'text-anchor':'middle'}, o.s1, 'MARATONA DLES DOLOMITES · 5 JULY 2026');
-    el('text', {x:540, y:478, 'class':'lab', 'font-size':36, 'text-anchor':'middle'}, o.s1, '138 KM · 7 PASSES');
-
-    o.s2 = el('g', {}, svg);
-    o.n2 = num(o.s2, 540, 500, 190);
-    el('text', {x:540, y:560, 'class':'lab', 'font-size':32, 'text-anchor':'middle'}, o.s2, 'IN THE THREE PROVINCES');
-    el('text', {x:540, y:604, 'class':'lab', 'font-size':32, 'text-anchor':'middle'}, o.s2, 'ON THE ROUTE');
-    el('text', {x:540, y:648, 'class':'lab w', 'font-size':26, 'text-anchor':'middle', opacity:.85}, o.s2, 'BOLZANO · TRENTO · BELLUNO');
-
-    o.s3 = el('g', {}, svg);
-    o.n3 = num(o.s3, 540, 470, 190);
-    el('text', {x:540, y:532, 'class':'lab', 'font-size':32, 'text-anchor':'middle'}, o.s3, 'BEYOND THE DOLOMITES');
-
-    o.s4 = el('g', {}, svg);
-    o.n4 = num(o.s4, 540, 990, 260);
-    el('text', {x:540, y:1066, 'class':'lab', 'font-size':34, 'text-anchor':'middle'}, o.s4, 'OUTPUT ACTIVATED ACROSS ITALY');
-    el('text', {x:540, y:1116, 'class':'lab w', 'font-size':28, 'text-anchor':'middle'}, o.s4, 'MILAN 4.2 · ROME 3.2');
-
-    o.s5 = el('g', {}, svg);
-    el('text', {x:540, y:880, 'class':'cta', 'text-anchor':'middle'}, o.s5, 'Read the full study.');
-    el('text', {x:540, y:964, 'class':'cta', 'text-anchor':'middle'}, o.s5, 'Link in the first comment.');
-    o.logo = el('image', {href:'assets/loghi/oe-logo-white.svg', x:330, y:1100, width:420, height:80}, svg);
-
-    /* elementi fissi */
-    o.src = el('text', {x:90, y:1520, 'class':'src'}, svg, 'Source: OpenEconomics analysis, 2026');
-    o.fix = el('g', {}, svg);
-    var mg = el('g', {transform:'translate(90 1556) scale(.7)', fill:'#FFFFFF'}, o.fix);
-    el('path', {d:'M39.7979 0C17.817 0 0 17.9241 0 40.0386C0 62.1532 17.817 80.0849 39.7979 80.0849C61.779 80.0849 79.6108 62.1606 79.6108 40.0386C79.6108 17.9166 61.7937 0 39.7979 0ZM63.2876 63.6825H16.3156V16.4173H63.2802V63.6899L63.2876 63.6825Z'}, mg);
-    el('rect', {x:172, y:1554, width:230, height:60, 'class':'ph'}, o.fix);
-    el('text', {x:287, y:1590, 'class':'phT', 'text-anchor':'middle'}, o.fix, 'LOGO MDD – ENEL');
-    return o;
-  }
-
-  function op(n, v){ n.setAttribute('opacity', v.toFixed(3)); }
-
-  function render(o, t){
-    /* ── altimetria ── */
-    var km = kmAt(t), flat = 1 - eio(seg(t, 6.0, 6.6));
-    var yOf = function(m){ return BASE + (PY(m) - BASE) * flat; };
-    var pts = [], kk;
-    for (kk = 0; kk <= km; kk += .25) pts.push(PX(kk).toFixed(1) + ' ' + yOf(altAt(kk)).toFixed(1));
-    var hx = PX(km), hy = yOf(altAt(km));
-    pts.push(hx.toFixed(1) + ' ' + hy.toFixed(1));
-    o.line.setAttribute('d', km > 0 ? 'M' + pts.join('L') : '');
-    var tp = [];
-    for (kk = Math.max(0, km - 9); kk < km; kk += .25) tp.push(PX(kk).toFixed(1) + ' ' + yOf(altAt(kk)).toFixed(1));
-    tp.push(hx.toFixed(1) + ' ' + hy.toFixed(1));
-    var trailOn = km > 0 && km < 137.9 ? 1 : 1 - seg(t, 5.4, 5.9);
-    o.trail.setAttribute('d', tp.length > 1 ? 'M' + tp.join('L') : '');
-    o.glow.setAttribute('d', tp.length > 1 ? 'M' + tp.join('L') : '');
-    op(o.trail, trailOn); op(o.glow, trailOn);
-    var dotOn = t < .3 ? seg(t, 0, .3) : 1;
-    ['dot', 'halo'].forEach(function(k){ o[k].setAttribute('cx', hx); o[k].setAttribute('cy', hy); });
-    op(o.dot, dotOn); op(o.halo, dotOn * (.6 + .4 * Math.sin(t * 9)));
-    o.passG.forEach(function(g, i){
-      var th = timeOfKm(PASSES[i][0]);
-      var v = seg(t, th - .05, th + .15) * (1 - .55 * seg(t, 3.0, 3.4));
-      op(g, v);
-    });
-    op(o.end, seg(t, 5.2, 5.5));
-    op(o.start, .7 * (1 - seg(t, 5.0, 5.5)));
-    op(o.prof, 1 - seg(t, 6.35, 6.85));
-
-    /* ── camera sulla mappa ── */
-    var zp = eio(seg(t, 6.6, 8.3));
-    var s = S0 * Math.pow(HS / S0, zp);
-    var P = [lerp(P0[0], Cend[0], zp), lerp(P0[1], Cend[1], zp)];
-    o.route.style.strokeWidth = (3 / s).toFixed(3);
-    o.map.setAttribute('transform', 'translate(' + P[0].toFixed(2) + ' ' + P[1].toFixed(2) + ') scale(' + s.toFixed(4) + ') translate(' + (-C[0]).toFixed(2) + ' ' + (-C[1]).toFixed(2) + ')');
-    var mapOn = seg(t, 6.3, 6.8) * (1 - .62 * seg(t, 9.0, 9.5)) * (1 - seg(t, 12.0, 12.6));
-    op(o.map, mapOn);
-    o.route.setAttribute('stroke-dashoffset', (o.routeLen * 1.02 * (1 - eo(seg(t, 6.3, 7.0)))).toFixed(1));
-    for (var a in o.prov){
-      var pr = o.prov[a], f = 0;
-      if (a === 'BZ' || a === 'TN' || a === 'BL') f = .28 * seg(t, 6.7, 7.2);
-      else if (a === 'MI') f = seg(t, 7.7, 7.95);
-      else if (a === 'RM') f = seg(t, 7.95, 8.2);
-      else { var d0 = 8.2 + pr.dist / 900 * .6; f = .2 * seg(t, d0, d0 + .25); }
-      pr.n.style.fillOpacity = f.toFixed(3);
-    }
-    /* etichette città: nel sistema del quadro, seguono la camera */
-    o.city.forEach(function(c, i){
-      var pc = o.prov[c.a].c, x = P[0] + (pc[0] - C[0]) * s, y = P[1] + (pc[1] - C[1]) * s;
-      c.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
-      op(c.g, seg(t, 7.75 + i * .25, 8.0 + i * .25) * (1 - seg(t, 9.0, 9.3)));
-    });
-
-    /* ── testi ── */
-    op(o.s1, seg(t, .1, .4) * (1 - seg(t, 2.7, 3.0)));
-    op(o.s2, seg(t, 3.0, 3.3) * (1 - seg(t, 6.0, 6.3)));
-    o.n2.v.textContent = '€' + fmt(24.6 * eo(seg(t, 3.0, 5.4)));
-    op(o.s3, seg(t, 6.9, 7.2) * (1 - seg(t, 9.0, 9.25)));
-    o.n3.v.textContent = '+€' + fmt(35.7 * eo(seg(t, 7.0, 8.8)));
-    op(o.s4, seg(t, 9.1, 9.4) * (1 - seg(t, 12.0, 12.4)));
-    o.n4.v.textContent = '€' + fmt(35.7 + 24.6 * eo(seg(t, 9.2, 10.2)));
-    op(o.s5, seg(t, 12.5, 12.9));
-    op(o.logo, seg(t, 12.9, 13.3));
-    op(o.src, seg(t, 3.0, 3.3) * (1 - seg(t, 12.0, 12.4)));
-    op(o.fix, seg(t, 0, .2) * (1 - seg(t, 12.0, 12.4)));
-  }
-
-  /* ── istanze: animatic in alto + una per scena ── */
-  var frames = Array.prototype.slice.call(document.querySelectorAll('.frame[data-a]')).map(function(host){
-    return {host:host, o:build(host), a:+host.dataset.a, b:+host.dataset.b, k:+host.dataset.k, vis:false, t0:null};
+  var T = 15;
+  /* colpi di rullante (un passo ciascuno): stessi tempi di assets/motore.js */
+  var HITS = [10, 23, 35, 46, 96, 115, 118].map(function(km){ return .3 + km / 128 * 4.1; });
+  var tl = document.getElementById('tl'), mix = document.getElementById('mix'), head = document.getElementById('tlHead');
+  HITS.forEach(function(h){
+    var i = document.createElement('i'); i.className = 'hit'; i.style.left = (h / T * 100) + '%'; tl.appendChild(i);
+    var s = document.createElement('i'); s.className = 'sn'; s.style.left = (h / T * 100) + '%'; mix.appendChild(s);
   });
-  var hero = frames[0], beats = frames.slice(1);
-  var animOn = true, playing = true, heroT = 0, last = null;
-  var scrub = document.getElementById('scrub'), tcOut = document.getElementById('tcOut'), head = document.getElementById('tlHead');
-  var tc = function(t){ var s = Math.floor(t); return '0:' + (s < 10 ? '0' : '') + s + ',' + Math.floor((t - s) * 10); };
-  var showHero = function(){
-    render(hero.o, heroT); scrub.value = heroT; tcOut.textContent = tc(heroT);
-    head.style.left = (heroT / T * 100) + '%';
-  };
-  frames.forEach(function(f){ render(f.o, f.k); });
-  heroT = 0; showHero();
-
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ frames.forEach(function(f){ if (f.host === e.target) f.vis = e.isIntersecting; }); });
-  }, {rootMargin:'100px'});
-  frames.forEach(function(f){ io.observe(f.host); });
-
-  function loop(now){
-    var dt = last == null ? 0 : Math.min(.1, (now - last) / 1000); last = now;
-    if (playing && hero.vis){ heroT = (heroT + dt) % T; showHero(); }
-    if (animOn) beats.forEach(function(f){
-      if (!f.vis) return;
-      f.t0 = f.t0 == null ? f.a : f.t0 + dt;
-      if (f.t0 > f.b + .6) f.t0 = f.a;              /* tiene l'ultimo fotogramma un attimo */
-      render(f.o, Math.min(f.t0, f.b - .001));
-    });
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-
-  var playBtn = document.getElementById('play');
-  playBtn.addEventListener('click', function(){ playing = !playing; playBtn.textContent = playing ? 'Pausa' : 'Play'; });
-  scrub.addEventListener('input', function(){ heroT = +scrub.value; playing = false; playBtn.textContent = 'Play'; showHero(); });
-  document.getElementById('tl').addEventListener('click', function(e){
-    var r = this.getBoundingClientRect(); heroT = clamp((e.clientX - r.left) / r.width) * T;
-    playing = false; playBtn.textContent = 'Play'; showHero();
+  var hv = document.getElementById('heroVideo');
+  hv.addEventListener('timeupdate', function(){ head.style.left = (hv.currentTime / T * 100) + '%'; });
+  tl.addEventListener('click', function(e){
+    var r = this.getBoundingClientRect(); hv.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * T; hv.play();
   });
-  document.getElementById('animToggle').addEventListener('change', function(e){
-    animOn = e.target.checked;
-    if (!animOn) beats.forEach(function(f){ f.t0 = null; render(f.o, f.k); });
-  });
+
   document.getElementById('safeToggle').addEventListener('change', function(e){
     document.body.classList.toggle('show-safe', e.target.checked);
   });
-  window.addEventListener('beforeprint', function(){ beats.forEach(function(f){ render(f.o, f.k); }); animOn = false; document.getElementById('animToggle').checked = false; });
-
-  /* colpi di rullante sulla linea dei tempi e sulla traccia audio */
-  var tl = document.getElementById('tl'), mix = document.getElementById('mix');
-  window.MDD_HITS.forEach(function(h){
-    var i = document.createElement('i'); i.className = 'hit'; i.style.left = (h / T * 100) + '%'; tl.appendChild(i);
-    var s = document.createElement('i'); s.className = 'sn'; s.style.left = (h / T * 100) + '%'; mix.appendChild(s);
+  var animOn = true;
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.beat .frame video'));
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var v = entry.target;
+      if (entry.isIntersecting && animOn){
+        if (v.preload === 'none'){ v.preload = 'auto'; v.load(); }
+        v.play().catch(function(){});
+      } else { v.pause(); }
+    });
+  }, { rootMargin: '100px', threshold: 0.25 });
+  videos.forEach(function(v){ io.observe(v); });
+  document.getElementById('animToggle').addEventListener('change', function(e){
+    animOn = e.target.checked;
+    videos.forEach(function(v){
+      if (!animOn){ v.pause(); v.currentTime = 0; return; }
+      var r = v.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0){
+        if (v.preload === 'none'){ v.preload = 'auto'; v.load(); }
+        v.play().catch(function(){});
+      }
+    });
   });
 })();
 
@@ -749,7 +528,7 @@ footer .fine{
   document.getElementById('pdfAll').addEventListener('click', function(){
     var list = commented();
     if (!list.length){ copied.textContent = 'Nessun commento da scaricare'; return; }
-    var name = who.value.trim(), added = [];
+    var name = who.value.trim(), added = [], waits = [];
     list.forEach(function(beat, n){
       var head = document.createElement('div'); head.className = 'pdf-head';
       head.innerHTML = '<span></span><span><b></b></span>';
@@ -760,6 +539,13 @@ footer .fine{
       note.lastChild.textContent = beat.querySelector('.cmt textarea').value.trim();
       beat.insertBefore(head, beat.firstChild); beat.appendChild(note);
       added.push(head, note);
+      var v = beat.querySelector('.frame video');
+      if (v){
+        v.pause();
+        var img = document.createElement('img'); img.className = 'pdf-poster'; img.alt = '';
+        img.src = v.getAttribute('poster'); v.parentNode.insertBefore(img, v.nextSibling);
+        added.push(img); if (img.decode) waits.push(img.decode().catch(function(){}));
+      }
       beat.classList.add('printing'); if (n === 0) beat.classList.add('pdf-first');
     });
     var oldTitle = document.title;
@@ -773,7 +559,7 @@ footer .fine{
       document.title = oldTitle;
     };
     window.addEventListener('afterprint', done);
-    window.print();
+    Promise.all(waits).then(function(){ window.print(); });
   });
 
   document.getElementById('copyAll').addEventListener('click', function(){
